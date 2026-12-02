@@ -1,105 +1,97 @@
 .mainTez_section {
-    margin: 24px 0;
+    margin: 0;
 }
 
 .mainTez {
     position: relative;
     width: 100%;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 360px;
-    background-image: url('../../../../public/images (1).jpeg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: linear-gradient(180deg, var(--kh-ink) 0%, var(--kh-surface) 100%);
 }
 
-.mainTez img {
-    display: none;
+.mainTez::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--kh-pattern);
+    background-size: 80px 80px;
+    opacity: 0.05;
+    pointer-events: none;
 }
 
 .mainTez .overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(180deg, rgba(22, 22, 22, 0.92) 0%, rgba(14, 14, 14, 0.7) 45%, rgba(21, 21, 21, 0.92) 100%);
-    pointer-events: none;
+    display: none;
 }
 
 .mainTez_con {
     position: relative;
     z-index: 1;
     width: 100%;
-    padding: 72px 20px;
+    padding: 84px 20px;
     box-sizing: border-box;
 }
 
 .stats_grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
+    gap: 20px;
 }
 
 .main_tez {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-    padding: 8px 20px;
-    color: #fff;
-}
-
-.main_tez + .main_tez::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 12%;
-    bottom: 12%;
-    width: 1px;
-    background: linear-gradient(180deg, transparent, var(--kh-line-gold), transparent);
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
+    padding: 40px 28px 30px;
+    overflow: hidden;
+    color: var(--kh-text);
+    border: 1px solid var(--kh-line);
+    border-radius: var(--kh-radius);
+    background: rgba(255, 255, 255, 0.03);
+    transition: transform 0.4s var(--kh-ease), border-color 0.4s var(--kh-ease), background-color 0.4s var(--kh-ease);
 }
 
 .main_tez_img {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 84px;
-    height: 84px;
-    margin-bottom: 8px;
-    border: 1px solid #e19d3b;
-    border-radius: 50%;
-    color: var(--kh-gold-soft);
-    transition: transform 0.4s var(--kh-ease), background-color 0.4s var(--kh-ease);
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 100px;
+    border: 1px solid var(--kh-gold);
+    transform: rotate(45deg);
+    color: var(--kh-gold);
+    transition: 0.4s;
 }
 
 .main_tez_img svg {
-    width: 38px;
-    height: 38px;
-    color: #e19d3b;
+    width: 24px;
+    height: 24px;
+    transform: rotate(-45deg);
 }
 
-
+.main_tez:hover .main_tez_img {
+    background: var(--kh-gold);
+    color: var(--kh-ink);
+}
 
 .main_tez_num {
-    display: inline-flex;
+    display: flex;
     align-items: baseline;
+    width: 100%;
+    margin-top: 44px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--kh-line-gold);
     color: var(--kh-text);
     font-family: var(--kh-font-display);
-    font-size: clamp(44px, 5vw, 66px);
+    font-size: clamp(44px, 4.6vw, 64px);
     font-weight: 600;
     line-height: 1;
     font-variant-numeric: lining-nums;
-}
-
-.main_tez_num em {
-    margin-left: 2px;
-    color: var(--kh-gold);
-    font-style: normal;
-    font-size: 0.6em;
 }
 
 .main_tez p {
@@ -107,45 +99,34 @@
     max-width: 220px;
     color: var(--kh-muted);
     font-family: var(--kh-font-body);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    line-height: 1.6;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.7;
     text-transform: uppercase;
 }
 
 @media (max-width: 1020px) {
     .mainTez_con {
-        padding: 56px 16px;
+        padding: 60px 16px;
     }
 
     .stats_grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 44px;
-    }
-
-    .main_tez:nth-child(odd)::before {
-        display: none;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
+    .stats_grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
     .main_tez {
-        padding: 8px 6px;
+        padding: 32px 22px 24px;
     }
 
-    .main_tez_img {
-        width: 68px;
-        height: 68px;
-    }
-
-    .main_tez_img svg {
-        width: 30px;
-        height: 30px;
-    }
-
-    .main_tez p {
-        font-size: 11px;
-        letter-spacing: 0.06em;
+    .main_tez_num {
+        margin-top: 30px;
     }
 }
