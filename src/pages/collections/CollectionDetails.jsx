@@ -71,7 +71,7 @@ export default function CollectionDetails() {
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 text-white" role="alert">
+      <div className="container mx-auto px-4 text-[#3a2e22]" role="alert">
         <p>{error}</p>
       </div>
     );
@@ -79,25 +79,25 @@ export default function CollectionDetails() {
 
   if (!item) {
     return (
-      <div className="container mx-auto px-4 text-white">
+      <div className="container mx-auto px-4 text-[#3a2e22]">
         <p>{t('news.notFound', 'Mahsulot topilmadi')}</p>
-        <Link to="/collections" className="text-blue-400 underline">{t('home.more', 'Batafsil')}</Link>
+        <Link to="/collections" className="text-[#8a5a17] underline">{t('home.more', 'Batafsil')}</Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#2a2a2a] py-10 font-sans">
+    <div className="py-10 font-sans">
       <div className="container mx-auto px-4 max-w-[1200px]">
         <article className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <div className="flex flex-col">
-            <h1 className="mb-6 text-3xl md:text-4xl lg:text-[40px] font-bold text-white leading-tight">
+            <h1 className="mb-6 text-3xl md:text-4xl lg:text-[40px] font-bold text-[#3a2e22] leading-tight">
               {title}
             </h1>
 
             <div
               dangerouslySetInnerHTML={{ __html: safeDescription }}
-              className="text-base md:text-lg text-gray-200 leading-relaxed"
+              className="text-base md:text-lg text-[#6b5a44] leading-relaxed"
             />
           </div>
 
@@ -106,7 +106,7 @@ export default function CollectionDetails() {
               <img
                 src={imageUrl}
                 alt={title}
-                className="block w-full h-auto min-h-[300px] max-h-[450px] object-cover rounded-[16px] shadow-lg bg-gray-700"
+                className="block w-full h-auto min-h-[300px] max-h-[450px] object-cover rounded-[16px] shadow-lg bg-[#e8d9ba]"
               />
             </div>
           )}

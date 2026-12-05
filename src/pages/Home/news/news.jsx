@@ -25,20 +25,44 @@ const News = ({ showDetails = false }) => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let isCurrent = true;
+
     const fetchData = async () => {
       try {
-        const res = await api.get('/news');
+        const params = showDetails ? undefined : { page: 1, limit: 100 };
+        const res = await api.get('/news', { params });
         const items = Array.isArray(res?.data?.data) ? res.data.data : [];
-        setData(items);
+
+        if (showDetails) {
+          if (isCurrent) setData(items);
+          return;
+        }
+
+        const lastPage = Math.max(1, Number(res?.data?.meta?.lastPage) || 1);
+        const remainingPages = await Promise.all(
+          Array.from({ length: lastPage - 1 }, (_, index) =>
+            api.get('/news', { params: { page: index + 2, limit: 100 } })
+          )
+        );
+        const allItems = items.concat(
+          ...remainingPages.map((page) =>
+            Array.isArray(page?.data?.data) ? page.data.data : []
+          )
+        );
+
+        if (isCurrent) setData(allItems);
       } catch {
-        setError(t('home.error'));
+        if (isCurrent) setError(t('home.error'));
       } finally {
-        setLoading(false);
+        if (isCurrent) setLoading(false);
       }
     };
 
     fetchData();
-  }, [t]);
+    return () => {
+      isCurrent = false;
+    };
+  }, [showDetails, t]);
 
   if (loading) {
     return (

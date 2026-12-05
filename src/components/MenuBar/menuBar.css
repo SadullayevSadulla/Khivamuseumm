@@ -1,122 +1,233 @@
-.menu-nav a,
-.menu-nav button,
-.menu-nav .menu-label {
-  font-family: "Lato", sans-serif;
-  font-size: 14px;
-  color: white;
+/* ===== Menyu qatori (header ichida) ===== */
+.navcap {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 36px);
+  height: 98px;
+  transition: height 0.3s var(--kh-ease);
 }
 
+.wrap.is-scrolled .navcap {
+  height: 74px;
+}
+
+.navcap_logo {
+  display: inline-flex;
+  flex: none;
+}
+
+.navcap_logo img {
+  display: block;
+  width: auto;
+  height: 70px;
+  transition: height 0.3s var(--kh-ease);
+}
+
+.wrap.is-scrolled .navcap_logo img {
+  height: 54px;
+}
+
+/* ----- Havolalar ----- */
 .menu-nav {
-  gap: clamp(16px, 2.6vw, 52px);
-}
-.menu-nav a,
-.menu-nav button {
-  text-transform: uppercase;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
 }
 
-.menu-nav a {
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--kh-text);
+  font-family: var(--kh-font-body);
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s var(--kh-ease), color 0.25s var(--kh-ease);
 }
 
-.menu-nav a > span {
+.nav-link:hover {
+  background: rgba(183, 131, 47, 0.14);
+  color: var(--kh-gold-soft);
+}
+
+.nav-link.is-active {
+  background: #9a6a1b;
+  color: #fff;
+}
+
+.nav-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.nav-arrow.is-open {
+  transform: rotate(180deg);
+}
+
+/* ----- Ochiladigan menyu ----- */
+.nav-dd {
+  position: relative;
+}
+
+.nav-dd_panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 60;
+  width: 210px;
+  padding-top: 12px;
+  transform: translateX(-50%);
+}
+
+.menu-dropdown-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid rgba(201, 149, 63, 0.4);
+  border-radius: 18px;
+  background: var(--kh-umber);
+  box-shadow: 0 18px 40px rgba(40, 28, 12, 0.35);
+  animation: dropdown-enter 160ms ease-out both;
+}
+
+.menu-dropdown-item {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #f4ead6;
+  font-family: var(--kh-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.menu-dropdown-item:hover {
+  background: rgba(201, 149, 63, 0.2);
+  color: #e9b766;
+}
+
+/* ----- O'ng tomon ----- */
+.navcap_actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 12px;
+}
+
+/* Til: faqat bayroq va strelka */
+.navcap_lang .language-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.navcap_lang .language-toggle-button:hover {
+  background: rgba(183, 131, 47, 0.14);
+}
+
+.navcap_lang .language-toggle-button span {
   display: none;
 }
 
-.container1 {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+.navcap_lang .language-toggle-button svg[class] {
+  color: var(--kh-text);
 }
 
-.ticket-btn-wrap {
-  position: relative;
+.lang-dropdown-menu button {
+  color: #f4ead6;
+}
+
+/* Doira ijtimoiy tarmoq ikonkalari */
+.navcap_socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navcap_socials a,
+.login-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #b98a3a;
+  color: #fff;
+  font-size: 17px;
+  text-decoration: none;
+  transition: background-color 0.25s var(--kh-ease), transform 0.25s var(--kh-ease);
+}
+
+.navcap_socials a svg {
+  width: 17px;
+  height: 17px;
+}
+
+.navcap_socials a:hover,
+.login-btn:hover {
+  background: var(--kh-umber);
+  transform: translateY(-2px);
+}
+
+.login-btn {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+}
+
+.login-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .ticket-btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  width: 138px;
-  height: 44px;
-  padding: 0 16px;
-  background: #d89a36;
-  border-radius: 6px 0 0 6px;
-  color: #fff;
-  font-family: "Lato", sans-serif;
-  font-size: 15px;
-  font-weight: 700;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--kh-umber);
+  color: #f4ead6;
+  font-family: var(--kh-font-body);
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background-color 0.25s var(--kh-ease), color 0.25s var(--kh-ease);
 }
 
-.ticket-btn-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 2px;
-}
-
-.ticket-btn-icon svg {
-  width: 18px;
-  height: 18px;
-  color: #fff;
+.ticket-btn svg {
+  color: #e9b766;
+  transition: color 0.25s var(--kh-ease);
 }
 
 .ticket-btn:hover {
-  background: #c78a2b;
+  background: var(--kh-gold);
+  color: #2b2016;
 }
 
-.ticket-btn:hover::after {
-  background: #c78a2b;
-}
-
-.login-btn-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.login-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: #d89a36;
-  border-radius: 0 6px 6px 0;
-  color: #fff;
-  text-decoration: none;
-}
-
-.login-btn-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.login-btn-icon svg {
-  width: 20px;
-  height: 20px;
-  color: #fff;
-}
-
-.login-btn:hover {
-  background: #c78a2b;
-}
-
-.login-btn:hover::after {
-  background: #c78a2b;
-}
-
-.login-btn {
-  overflow: hidden;
+.ticket-btn:hover svg {
+  color: #2b2016;
 }
 
 .profile-icon-img {
@@ -133,62 +244,23 @@
   letter-spacing: 0.02em;
 }
 
-.menu-nav .is-active {
-  color: #d89a36;
-}
-
-.menu-nav .menu-dropdown-trigger {
-  position: relative;
-}
-
-.menu-nav .menu-dropdown-trigger::after {
+.menu-trigger {
   display: none;
-}
-
-.menu-dropdown-panel {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  overflow: hidden;
-  padding: 6px;
-  background: #202020;
-  border: 1px solid rgb(216 154 54 / 45%);
-  border-radius: 10px;
-  box-shadow: 0 12px 28px rgb(0 0 0 / 35%);
-  animation: dropdown-enter 160ms ease-out both;
-}
-
-.menu-dropdown-item {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 11px 14px 11px 18px;
-  color: #f5f2ec;
-  font-family: "Lato", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: left;
-  text-decoration: none;
-  text-transform: uppercase;
-  border-radius: 6px;
-  transition: color 160ms ease, background-color 160ms ease;
-}
-
-.menu-language-fixed .language-toggle-button {
-  display: inline-flex;
-  min-height: 40px;
   align-items: center;
   justify-content: center;
-  padding: 0 12px;
-  color: #f7f5f2;
-  border: 1px solid rgb(225 157 59 / 65%);
-  border-radius: 999px;
-  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--kh-umber);
+  color: #e9b766;
+  cursor: pointer;
 }
 
-
-
+.menu-trigger svg {
+  width: 22px;
+  height: 22px;
+}
 
 @keyframes dropdown-enter {
   from {
@@ -200,4 +272,58 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ----- Keng ekran bo'lmasa: ijtimoiy doiralar yashirinadi ----- */
+@media (max-width: 1299px) {
+  .navcap_socials {
+    display: none;
+  }
+}
+
+/* ----- Planshet va telefon ----- */
+@media (max-width: 1099px) {
+  .menu-nav {
+    display: none;
+  }
+
+  .navcap,
+  .wrap.is-scrolled .navcap {
+    height: 74px;
+  }
+
+  .navcap_logo img,
+  .wrap.is-scrolled .navcap_logo img {
+    height: 52px;
+  }
+
+  .navcap_actions {
+    margin-left: auto;
+  }
+
+  .menu-trigger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .ticket-btn span {
+    display: none;
+  }
+
+  .ticket-btn {
+    width: 40px;
+    padding: 0;
+  }
+
+  .login-btn {
+    display: none;
+  }
+}
+
+/* Yangiliklar tafsiloti sahifasida ishlatiladi */
+.container1 {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
 }

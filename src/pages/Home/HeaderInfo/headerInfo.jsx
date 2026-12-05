@@ -41,7 +41,6 @@ export const HeaderInfo = () => {
   const timerRef = useRef(null);
   const pad = (n) => String(n).padStart(2, '0');
 
-  // Birinchi slaydning zoomi sahifa chizilgandan keyin boshlansin
   useEffect(() => {
     const id = setTimeout(() => setReady(true), 60);
     return () => {
@@ -59,7 +58,6 @@ export const HeaderInfo = () => {
     setLeavingIndex(prev);
     setActiveIndex(next);
 
-    // eski slayd to'liq yashirinib bo'lgach (fade ~0.8s) zoomi qayta tiklanadi
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setLeavingIndex(null), 1300);
   };

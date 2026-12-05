@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiEye, FiEyeOff } from 'react-icons/fi'
 
-/** Ikonali kirish maydoni. type="password" bo'lsa, ko'rsatish/yashirish tugmasi qo'shiladi. */
 export default function AuthField({ id, label, icon: Icon, type = 'text', hint, ...inputProps }) {
   const { t } = useTranslation()
   const [visible, setVisible] = useState(false)
