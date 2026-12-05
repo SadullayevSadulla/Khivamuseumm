@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { FiEye } from 'react-icons/fi'
+import lightGallery from 'lightgallery'
+import 'lightgallery/css/lightgallery.css'
 import api from '../../api'
 import './gallery.css'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +18,17 @@ const Gallery = () => {
   const galleryItems = data.filter((item) =>
     item && (item.img || item.url || item.image || item.src)
   )
+
+  useEffect(() => {
+    if (!galleryRef.current || galleryItems.length === 0) return
+
+    const gallery = lightGallery(galleryRef.current, {
+      selector: '.gallery-item',
+      download: false,
+    })
+
+    return () => gallery.destroy()
+  }, [galleryItems.length])
 
   useEffect(() => {
     const fetchData = async () => {

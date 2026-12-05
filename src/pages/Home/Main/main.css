@@ -113,7 +113,7 @@
     position: absolute;
     z-index: 0;
     top: -10px;
-    right: -60px;
+    right: calc(-20px - max(0px, (100vw - 1290px) / 2));
     width: min(620px, 70%);
     height: 110%;
     background-image: var(--kh-pattern);
@@ -129,8 +129,8 @@
     z-index: 1;
 }
 
-@media (max-width:1310px) {
-    .main_section::before{
+@media (max-width: 1000px) {
+    .main_section::before {
         display: none;
     }
 }

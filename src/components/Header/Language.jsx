@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FaFlagUsa } from "react-icons/fa";
 
 const languages = [
     { code: "uz", name: "O'zbek", flag: "fi-uz" },
@@ -45,15 +44,12 @@ function LanguageFlag({ language, size = "text-xl" }) {
     }
     if (language.code === "en") {
         return (
-            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 512 512">
-                <path d="M0 0h512v512H0z" fill="none" />
-                <mask id="SVGqdEcMdXs">
-                    <circle cx="256" cy="256" r="256" fill="#fff" />
-                </mask>
-                <g mask="url(#SVGqdEcMdXs)">
-                    <path fill="#eee" d="M0 0h208l48 32l48-32h208v208l-32 48l32 48v208H304l-48-32l-48 32H0V304l32-48l-32-48Z" />
-                    <path fill="#d80027" d="M208 0v208H0v96h208v208h96V304h208v-96H304V0z" />
-                </g>
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 512 512" style={{ borderRadius: "50%" }}>
+                <rect width="512" height="512" fill="#012169" />
+                <path d="M0 0 512 512M512 0 0 512" stroke="#fff" strokeWidth="100" />
+                <path d="M0 0 512 512M512 0 0 512" stroke="#c8102e" strokeWidth="42" />
+                <path d="M256 0v512M0 256h512" stroke="#fff" strokeWidth="168" />
+                <path d="M256 0v512M0 256h512" stroke="#c8102e" strokeWidth="100" />
             </svg>
 
 
@@ -91,17 +87,33 @@ export default function LanguageDropdown({ className = "" }) {
     };
 
     useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-                setIsLangOpen(false);
-            }
+        const handleOutsideInteraction = (event) => {
+            const dropdown = dropdownRef.current;
+            const clickedInside = dropdown && (
+                event.composedPath?.().includes(dropdown) || dropdown.contains(event.target)
+            );
+
+            if (!clickedInside) setIsLangOpen(false);
         };
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") setIsLangOpen(false);
+        };
+
+        document.addEventListener("pointerdown", handleOutsideInteraction, true);
+        document.addEventListener("click", handleOutsideInteraction, true);
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.removeEventListener("pointerdown", handleOutsideInteraction, true);
+            document.removeEventListener("click", handleOutsideInteraction, true);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
     }, []);
 
     return (
-        <div className={`language-dropdown-control relative ${className}`} ref={dropdownRef}>
+        <div className={`language-dropdown-control relative inline-flex ${className}`} ref={dropdownRef} onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setIsLangOpen(false);
+        }}>
             <button
                 type="button"
                 onClick={() => setIsLangOpen((prev) => !prev)}
