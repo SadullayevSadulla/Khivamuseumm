@@ -52,7 +52,7 @@
 .hero-slide__bg.is-active,
 .hero-slide__bg.is-leaving {
   transform: scale(var(--zoom-to));
-  transition: transform 7.5s linear;
+  transition: transform 5.5s linear;
 }
 
 .hero-slide::after {

@@ -73,7 +73,6 @@
   transform: rotate(180deg);
 }
 
-/* ----- Ochiladigan menyu ----- */
 .nav-dd {
   position: relative;
 }
@@ -116,7 +115,6 @@
   color: #e9b766;
 }
 
-/* ----- O'ng tomon ----- */
 .navcap_actions {
   display: flex;
   align-items: center;
@@ -124,7 +122,6 @@
   gap: 12px;
 }
 
-/* Til: faqat bayroq va strelka */
 .navcap_lang .language-toggle-button {
   display: inline-flex;
   align-items: center;
@@ -151,7 +148,6 @@
   color: #f4ead6;
 }
 
-/* Doira ijtimoiy tarmoq ikonkalari */
 .navcap_socials {
   display: flex;
   align-items: center;
@@ -272,14 +268,12 @@
   }
 }
 
-/* ----- Keng ekran bo'lmasa: ijtimoiy doiralar yashirinadi ----- */
 @media (max-width: 1299px) {
   .navcap_socials {
     display: none;
   }
 }
 
-/* ----- Planshet va telefon ----- */
 @media (max-width: 1099px) {
   .menu-nav {
     display: none;
@@ -319,7 +313,6 @@
   }
 }
 
-/* Yangiliklar tafsiloti sahifasida ishlatiladi */
 .container1 {
   max-width: 1200px;
   margin: 0 auto;
