@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
   const { t } = useTranslation();
-  const footerRef = useRef(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const footerRef = useRef(null);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ const Footer = () => {
     const footer = footerRef.current;
     if (!footer) return;
 
-    if (!('IntersectionObserver' in window)) {
+    if (!("IntersectionObserver" in window)) {
       setIsFooterVisible(true);
       return;
     }
@@ -34,7 +34,7 @@ const Footer = () => {
         setIsFooterVisible(true);
         observer.disconnect();
       }
-    }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
 
     observer.observe(footer);
     return () => observer.disconnect();

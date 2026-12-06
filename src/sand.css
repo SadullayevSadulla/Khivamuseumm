@@ -1,23 +1,11 @@
-.wrap {
-  background-color: var(--kh-umber);
-}
+/* =====================================================================
+   QUM RANGI MAVZUSI
+   Bu fayl main.jsx da ENG OXIRIDA ulanadi, shuning uchun eski (to'q)
+   ranglarni qolgan barcha CSS fayllarida o'zgartirmasdan bosib o'tadi.
+   Asosiy ranglar: src/index.css ichidagi :root o'zgaruvchilarida.
+   ===================================================================== */
 
-.menu_bar-inner {
-  background-color: var(--kh-umber);
-}
-
-.language-dropdown {
-  background: #46392b;
-}
-
-.language-option:hover {
-  background: #57483a;
-}
-
-.menu-dropdown-panel {
-  background: var(--kh-umber);
-}
-
+/* ---------- Breadcrumb ---------- */
 .app-breadcrumb .ant-breadcrumb-link,
 .app-breadcrumb .ant-breadcrumb-link a {
   color: var(--kh-muted);
@@ -35,23 +23,7 @@
   color: rgba(107, 90, 68, 0.55);
 }
 
-.wrr {
-  background-color: var(--kh-sand-deep);
-}
-
-.locatin_p svg {
-  color: var(--kh-gold-soft);
-}
-
-.back_to_top {
-  background: var(--kh-surface);
-  box-shadow: var(--kh-shadow);
-}
-
-.back_to_top:hover {
-  background: var(--kh-gold);
-}
-
+/* ---------- Bosh sahifa ---------- */
 .main_frame img {
   box-shadow: var(--kh-shadow-lg);
 }
@@ -122,6 +94,7 @@
   opacity: 0.22;
 }
 
+/* ---------- Kolleksiya / Yangilik / E'lon tafsilotlari ---------- */
 .news-detail,
 .announcement-detail,
 .announcements-page {
@@ -159,6 +132,7 @@
   box-shadow: var(--kh-shadow-lg);
 }
 
+/* ---------- E'lonlar ---------- */
 .announcement-card {
   background: var(--kh-surface);
   border-color: var(--kh-line);
@@ -174,10 +148,12 @@
   color: var(--kh-muted);
 }
 
+/* ---------- Galereya ---------- */
 .gallery-item {
   box-shadow: 0 12px 24px rgba(105, 72, 24, 0.16);
 }
 
+/* ---------- Hodimlar ---------- */
 .hodim_card {
   color: var(--kh-text);
   box-shadow: 0 10px 26px rgba(105, 72, 24, 0.1);
@@ -209,6 +185,7 @@
   color: var(--kh-muted);
 }
 
+/* ---------- Aloqa ---------- */
 .contact-section {
   color: var(--kh-text);
 }
@@ -275,6 +252,7 @@
   box-shadow: var(--kh-shadow-lg);
 }
 
+/* ---------- Kirish / Ro'yxatdan o'tish / Tasdiqlash ---------- */
 .au-card {
   background: var(--kh-surface);
   box-shadow: 0 30px 70px rgba(105, 72, 24, 0.22);
@@ -320,6 +298,7 @@
   color: #a8322a;
 }
 
+/* ---------- Chiptalar ---------- */
 .tk-card {
   box-shadow: 0 14px 34px rgba(105, 72, 24, 0.12);
 }
@@ -357,6 +336,7 @@
   background: rgba(183, 131, 47, 0.1);
 }
 
+/* ---------- Profil ---------- */
 .pf-page {
   --pf-bg: var(--kh-bg);
   --pf-card: var(--kh-surface);
@@ -430,41 +410,9 @@
   box-shadow: 0 12px 30px rgba(105, 72, 24, 0.1);
 }
 
-.page-transition-loader {
-  background: var(--kh-bg);
-}
-
-.site-entrance {
-  background: var(--kh-bg);
-  color: var(--kh-text);
-}
-
-.site-entrance__pattern {
-  background-image:
-    linear-gradient(30deg, transparent 48%, rgba(183, 131, 47, 0.55) 49%, rgba(183, 131, 47, 0.55) 51%, transparent 52%),
-    linear-gradient(-30deg, transparent 48%, rgba(183, 131, 47, 0.55) 49%, rgba(183, 131, 47, 0.55) 51%, transparent 52%);
-}
-
-.site-entrance__brand img {
-  filter: drop-shadow(0 12px 24px rgba(105, 72, 24, 0.25));
-}
-
-.site-entrance__line {
-  background: linear-gradient(90deg, transparent, rgba(138, 90, 23, 0.6));
-}
-
-.site-entrance__title {
-  color: var(--kh-text);
-}
-
-.site-entrance__progress {
-  background: rgba(90, 66, 32, 0.18);
-}
-
-.site-entrance__progress span {
-  background: var(--kh-gold);
-}
-
-.loader {
-  border-right-color: var(--kh-gold);
+/* ---------- Gorizontal scroll bo'lmasin ---------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
 }

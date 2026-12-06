@@ -1,3 +1,209 @@
+/* =====================================================================
+   1) Sayt ochilishi: eski to'q loading, so'ng darvoza ochiladi
+   ===================================================================== */
+.site-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+.site-entrance.is-leaving {
+  pointer-events: none;
+}
+
+/* Ikki eshik yarmi (eski to'q fon rangida) */
+.site-entrance::before,
+.site-entrance::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 50.1%;
+  background: #292727;
+  transition:
+    transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.12s,
+    box-shadow 0.4s ease;
+}
+
+.site-entrance::before {
+  left: 0;
+  border-right: 1px solid rgba(225, 157, 59, 0.55);
+}
+
+.site-entrance::after {
+  right: 0;
+  border-left: 1px solid rgba(225, 157, 59, 0.55);
+}
+
+.site-entrance.is-leaving::before {
+  transform: translateX(-101%);
+  box-shadow: 18px 0 60px rgba(0, 0, 0, 0.55);
+}
+
+.site-entrance.is-leaving::after {
+  transform: translateX(101%);
+  box-shadow: -18px 0 60px rgba(0, 0, 0, 0.55);
+}
+
+.site-entrance__pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.09;
+  background-image:
+    linear-gradient(30deg, transparent 48%, rgba(255, 255, 255, 0.38) 49%, rgba(255, 255, 255, 0.38) 51%, transparent 52%),
+    linear-gradient(-30deg, transparent 48%, rgba(255, 255, 255, 0.38) 49%, rgba(255, 255, 255, 0.38) 51%, transparent 52%);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(circle, #000 0, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0, transparent 68%);
+  transition: opacity 0.35s ease;
+}
+
+.site-entrance.is-leaving .site-entrance__pattern {
+  opacity: 0;
+}
+
+/* Markaziy qism */
+.site-entrance__stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.site-entrance.is-leaving .site-entrance__stage {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+.site-entrance__brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+  animation: entrance-brand 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s forwards;
+}
+
+.site-entrance__brand img {
+  width: clamp(96px, 12vw, 150px);
+  height: auto;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.35));
+}
+
+.site-entrance__line {
+  width: clamp(28px, 6vw, 76px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55));
+}
+
+.site-entrance__line--right {
+  transform: rotate(180deg);
+}
+
+.site-entrance__title {
+  margin: 18px 0 26px;
+  color: #f7f5f2;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: entrance-title 0.65s ease-out 0.72s forwards;
+}
+
+/* Tilla chiziq + foiz hisoblagichi */
+.site-entrance__meter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  opacity: 0;
+  animation: entrance-fade 0.5s ease 0.8s forwards;
+}
+
+.site-entrance__bar {
+  width: min(230px, 52vw);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.site-entrance__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b7832f, #e19d3b, #f1cf8a);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.site-entrance__meter b {
+  min-width: 3.6ch;
+  color: #e9b766;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+@keyframes entrance-brand {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes entrance-title {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes entrance-fade {
+  to { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .site-entrance__brand { gap: 12px; }
+  .site-entrance__brand img { width: 92px; }
+  .site-entrance__title { margin-top: 14px; letter-spacing: 0.08em; }
+  .site-entrance__meter b { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-entrance__brand,
+  .site-entrance__title,
+  .site-entrance__meter {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* =====================================================================
+   2) Sahifalar orasidagi yuklanish
+   ===================================================================== */
+.page-transition-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kh-bg);
+}
+
+/* =====================================================================
+   3) Kichik aylanuvchi yuklagich (ma'lumot kutilayotganda)
+   ===================================================================== */
 .loader-wrapper {
   display: flex;
   align-items: center;
@@ -9,182 +215,43 @@
   min-height: 50vh;
 }
 
-.page-transition-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #292727;
-}
-
-.site-entrance {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  overflow: hidden;
-  background: #292727;
-  color: #fff;
-}
-
-.site-entrance::before,
-.site-entrance::after {
-  content: none;
-}
-
-.site-entrance__pattern {
-  position: absolute;
-  inset: 0;
-  opacity: .09;
-  background-image:
-    linear-gradient(30deg, transparent 48%, rgba(255, 255, 255, .38) 49%, rgba(255, 255, 255, .38) 51%, transparent 52%),
-    linear-gradient(-30deg, transparent 48%, rgba(255, 255, 255, .38) 49%, rgba(255, 255, 255, .38) 51%, transparent 52%);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(circle, #000 0, transparent 68%);
-}
-
-.site-entrance__glow {
-  display: none;
-}
-
-.site-entrance__brand {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  opacity: 0;
-  transform: translateY(24px) scale(.92);
-  animation: entrance-brand .75s cubic-bezier(.22,.61,.36,1) .35s forwards;
-}
-
-.site-entrance__brand img {
-  width: clamp(96px, 12vw, 150px);
-  height: auto;
-  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .35));
-}
-
-.site-entrance__line {
-  width: clamp(28px, 6vw, 76px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55));
-}
-
-.site-entrance__line--right {
-  transform: rotate(180deg);
-}
-
-.site-entrance__title {
-  position: relative;
-  z-index: 2;
-  margin: 18px 0 26px;
-  color: #f7f5f2;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(28px, 5vw, 52px);
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: entrance-title .65s ease-out .72s forwards;
-}
-
-.site-entrance__progress {
-  position: relative;
-  z-index: 2;
-  width: 190px;
-  height: 2px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, .75);
-}
-
-.site-entrance__progress span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #e19d3b;
-  transform-origin: left;
-  animation: entrance-progress 1.55s cubic-bezier(.22,.61,.36,1) .35s forwards;
-}
-
-@keyframes entrance-brand {
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes entrance-title {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes entrance-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes entrance-glow {
-  to { transform: scale(1); opacity: 1; }
-}
-
-@keyframes entrance-pattern {
-  from { transform: scale(.82) rotate(-8deg); opacity: 0; }
-  to { transform: scale(1) rotate(0); opacity: .09; }
-}
-
-@keyframes entrance-frame {
-  to { opacity: .55; transform: rotate(45deg) scale(.88); }
-}
-
-@keyframes entrance-leave {
-  0% { clip-path: inset(0 0 0 0); }
-  100% { clip-path: inset(0 0 100% 0); visibility: hidden; }
-}
-
-@media (max-width: 640px) {
-  .site-entrance__brand { gap: 12px; }
-  .site-entrance__brand img { width: 92px; }
-  .site-entrance__title { margin-top: 14px; letter-spacing: .08em; }
-  .site-entrance__progress { width: 150px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-entrance,
-  .site-entrance::before,
-  .site-entrance::after,
-  .site-entrance__pattern,
-  .site-entrance__glow,
-  .site-entrance__brand,
-  .site-entrance__title,
-  .site-entrance__progress span {
-    animation-duration: .01ms !important;
-    animation-delay: 0ms !important;
-  }
-}
-
 .loader {
-  width: 50px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 8px solid #0000;
-  border-right-color: #e19d3b;
   position: relative;
-  animation: l24 1s infinite linear;
+  display: block;
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(circle, #b7832f 0 5px, transparent 6px);
+  animation: loader-pulse 1.6s ease-in-out infinite;
 }
-.loader:before,
-.loader:after {
+
+.loader::before,
+.loader::after {
   content: "";
   position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: inherit;
-  animation: inherit;
-  animation-duration: 2s;
+  inset: 10px;
+  border-radius: 7px;
 }
-.loader:after {
-  animation-duration: 4s;
+
+.loader::before {
+  border: 3px solid #b7832f;
+  animation: loader-cw 2.4s cubic-bezier(0.6, 0.1, 0.4, 0.9) infinite;
 }
-@keyframes l24 {
-  100% { transform: rotate(1turn); }
+
+.loader::after {
+  border: 3px dashed rgba(138, 90, 23, 0.75);
+  transform: rotate(45deg);
+  animation: loader-ccw 2.4s cubic-bezier(0.6, 0.1, 0.4, 0.9) infinite;
+}
+
+@keyframes loader-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-ccw {
+  from { transform: rotate(45deg); }
+  to { transform: rotate(-315deg); }
+}
+
+@keyframes loader-pulse {
+  50% { transform: scale(0.88); }
 }

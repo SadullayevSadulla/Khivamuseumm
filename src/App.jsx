@@ -4,6 +4,7 @@ import Footer from "./components/Footer/footer";
 import Header from "./components/Header/header";
 import AppBreadcrumb from "./components/Breadcrumb/AppBreadcrumb";
 import Loader from "./components/Loader/loader";
+import SiteEntrance from "./components/SiteEntrance/siteEntrance";
 import { router } from "./router/routes";
 
 const App = () => {
@@ -23,7 +24,7 @@ const App = () => {
     setShowEntrance(true);
     setIsEntranceLeaving(false);
     const leaveTimer = window.setTimeout(() => setIsEntranceLeaving(true), 1750);
-    const hideTimer = window.setTimeout(() => setShowEntrance(false), 2550);
+    const hideTimer = window.setTimeout(() => setShowEntrance(false), 2750);
 
     return () => {
       window.clearTimeout(leaveTimer);
@@ -148,23 +149,7 @@ const App = () => {
 
   return (
     <>
-      {showEntrance && (
-        <div
-          className={`site-entrance ${isEntranceLeaving ? "is-leaving" : ""}`}
-          role="presentation"
-          aria-hidden="true"
-        >
-          <div className="site-entrance__glow" />
-          <div className="site-entrance__pattern" />
-          <div className="site-entrance__brand">
-            <span className="site-entrance__line site-entrance__line--left" />
-            <img src="/logo.png" alt="" />
-            <span className="site-entrance__line site-entrance__line--right" />
-          </div>
-          <p className="site-entrance__title">Khiva Museum</p>
-          <div className="site-entrance__progress"><span /></div>
-        </div>
-      )}
+      {showEntrance && <SiteEntrance isLeaving={isEntranceLeaving} />}
       <Header />
       <AppBreadcrumb />
       <main>

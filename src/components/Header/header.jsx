@@ -37,7 +37,6 @@ const Header = () => {
         </header>
       </div>
 
-      {/* Bosh sahifadan boshqa sahifalarda header o'rnini egallab turadi */}
       {!isHome && <div className="header_spacer" aria-hidden="true" />}
     </>
   );
