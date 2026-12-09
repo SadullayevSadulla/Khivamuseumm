@@ -93,7 +93,10 @@ const Employees = () => {
                                     {birthDate && (
                                         <span className="emp_date">
                                             <FiCalendar />
-                                            {birthDate}
+                                            <span className="emp_date_text">
+                                                <small>{t('employees.birthDate', "Tug'ilgan sana")}</small>
+                                                <b>{birthDate}</b>
+                                            </span>
                                         </span>
                                     )}
 

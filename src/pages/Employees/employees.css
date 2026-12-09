@@ -94,19 +94,41 @@
     z-index: 2;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(250, 244, 230, 0.92);
+    gap: 9px;
+    padding: 7px 14px 7px 11px;
+    border-radius: 14px;
+    background: rgba(250, 244, 230, 0.94);
     color: var(--kh-text);
-    font-family: var(--kh-font-body);
-    font-size: 12px;
-    font-weight: 600;
     box-shadow: 0 6px 16px rgba(36, 26, 17, 0.25);
 }
 
-.emp_date svg {
+.emp_date > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
     color: var(--kh-gold-soft);
+}
+
+.emp_date_text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.2;
+}
+
+.emp_date_text small {
+    color: var(--kh-muted);
+    font-family: var(--kh-font-body);
+    font-size: 10.5px;
+    font-weight: 500;
+}
+
+.emp_date_text b {
+    color: var(--kh-text);
+    font-family: var(--kh-font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
 }
 
 .emp_idx {
@@ -218,7 +240,16 @@
     .emp_date {
         top: 10px;
         left: 10px;
-        padding: 4px 9px;
+        gap: 6px;
+        padding: 5px 9px 5px 8px;
+        border-radius: 11px;
+    }
+
+    .emp_date_text small {
+        font-size: 9px;
+    }
+
+    .emp_date_text b {
         font-size: 10.5px;
     }
 
