@@ -95,7 +95,7 @@ const News = ({ showDetails = false }) => {
         </div>
 
         <div className="news-grid">
-          {data.map((item) => {
+          {data.slice(0,4).map((item) => {
             const mainImage = item?.images?.find((img) => img.mainImage === true);
             const imageUrl = mainImage?.url || item?.images?.[0]?.url || '';
             const title = getLocalizedText(item?.title, currentLang) || t('news.title');
