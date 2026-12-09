@@ -200,8 +200,9 @@
   height: 40px;
   padding: 0 20px;
   border-radius: 999px;
-  background: var(--kh-umber);
-  color: #f4ead6;
+  background: #c9953f;
+  border-color: #c9953f;
+  color: white;
   font-family: var(--kh-font-body);
   font-size: 14px;
   font-weight: 600;
@@ -211,7 +212,7 @@
 }
 
 .ticket-btn svg {
-  color: #e9b766;
+  color: white;
   transition: color 0.25s var(--kh-ease);
 }
 

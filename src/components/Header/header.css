@@ -27,3 +27,28 @@
     height: 74px;
   }
 }
+
+.header_ticket_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.header_ticket_button svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.header_ticket_button:hover svg {
+    color: var(--kh-gold, #c78c32);
+    transform: scale(1.08);
+}

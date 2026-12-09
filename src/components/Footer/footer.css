@@ -59,14 +59,30 @@
   transform: translateY(0);
 }
 
-.wrr.is-visible .footer > :nth-child(2) { transition-delay: 110ms; }
-.wrr.is-visible .footer > :nth-child(3) { transition-delay: 220ms; }
-.wrr.is-visible .footer > :nth-child(4) { transition-delay: 330ms; }
-.wrr.is-visible .footer_bottom_section { transition-delay: 420ms; }
+.wrr.is-visible .footer > :nth-child(2) {
+  transition-delay: 110ms;
+}
+
+.wrr.is-visible .footer > :nth-child(3) {
+  transition-delay: 220ms;
+}
+
+.wrr.is-visible .footer > :nth-child(4) {
+  transition-delay: 330ms;
+}
+
+.wrr.is-visible .footer_bottom_section {
+  transition-delay: 420ms;
+}
 
 @keyframes footer-pattern-drift {
-  from { background-position: 0 0; }
-  to { background-position: 18px 9px; }
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 18px 9px;
+  }
 }
 
 .footer_location {
@@ -218,7 +234,10 @@
   border: 1px solid var(--kh-line);
   border-radius: 50%;
   font-size: 15px;
-  transition: background-color 0.25s var(--kh-ease), border-color 0.25s var(--kh-ease), color 0.25s var(--kh-ease);
+  transition:
+    background-color 0.25s var(--kh-ease),
+    border-color 0.25s var(--kh-ease),
+    color 0.25s var(--kh-ease);
 }
 
 .menu--social nav {
@@ -258,10 +277,24 @@
   margin-left: auto;
 }
 
+.footer_credit a {
+  display: inline-flex;
+  align-items: center;
+}
+
 .footer_credit img {
   display: block;
   width: auto;
   height: 32px;
+  transition:
+    transform 250ms var(--kh-ease),
+    filter 250ms var(--kh-ease);
+}
+
+.footer_credit a:hover img,
+.footer_credit a:focus-visible img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 4px 8px rgba(227, 176, 98, 0.35));
 }
 
 .footer_bottom a {
@@ -286,7 +319,10 @@
   border-radius: 50%;
   box-shadow: 0 10px 24px rgba(58, 46, 34, 0.35);
   cursor: pointer;
-  transition: background-color 0.3s var(--kh-ease), color 0.3s var(--kh-ease), transform 0.3s var(--kh-ease);
+  transition:
+    background-color 0.3s var(--kh-ease),
+    color 0.3s var(--kh-ease),
+    transform 0.3s var(--kh-ease);
   animation: back-to-top-enter 180ms ease-out both;
 }
 
@@ -357,5 +393,15 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .footer_credit img {
+    transition: none;
+  }
+
+  .footer_credit a:hover img,
+  .footer_credit a:focus-visible img {
+    transform: none;
+    filter: none;
   }
 }
