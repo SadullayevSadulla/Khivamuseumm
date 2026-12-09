@@ -22,45 +22,31 @@
 }
 
 .emp_head {
-    margin-bottom: 64px;
+    margin-bottom: 56px;
 }
 
 .emp_grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 56px 30px;
+    gap: 28px;
 }
 
 .emp_card {
-    flex: 0 0 250px;
-    width: 250px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: kh-rise 0.7s var(--kh-ease) both;
-    animation-delay: calc(var(--i, 0) * 70ms);
-    transition: transform 0.4s var(--kh-ease);
-}
-
-.emp_card:hover {
-    transform: translateY(-8px);
-}
-
-.emp_photo {
     position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    border-radius: 999px 999px 20px 20px;
+    flex: 0 0 270px;
+    width: 270px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 24px;
     background: var(--kh-surface-2);
     box-shadow: var(--kh-shadow);
+    isolation: isolate;
 }
-
-.emp_frame {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: inherit;
+.emp_media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
 }
 
 .emp_img,
@@ -73,96 +59,119 @@
     display: block;
     object-fit: cover;
     object-position: center top;
-    transition: transform 0.7s var(--kh-ease);
-}
-
-.emp_card:hover .emp_img {
-    transform: scale(1.05);
+    transition: transform 0.8s var(--kh-ease);
 }
 
 .emp_initials {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(160deg, var(--kh-surface), var(--kh-surface-2));
-    color: var(--kh-gold-deep);
+    background: linear-gradient(160deg, var(--kh-surface), var(--kh-sand-deep));
+    color: var(--kh-gold);
     font-family: var(--kh-font-display);
-    font-size: 5rem;
+    font-size: 7rem;
     font-weight: 600;
 }
 
-.emp_num {
+.emp_card::after {
+    content: "";
     position: absolute;
-    left: 50%;
-    bottom: -20px;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        rgba(36, 26, 17, 0) 38%,
+        rgba(36, 26, 17, 0.55) 62%,
+        rgba(36, 26, 17, 0.94) 100%
+    );
+    pointer-events: none;
+}
+
+.emp_date {
+    position: absolute;
+    top: 14px;
+    left: 14px;
     z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border: 3px solid var(--kh-bg);
-    border-radius: 50%;
-    background: var(--kh-gold);
-    color: #2b2016;
-    font-family: var(--kh-font-display);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    transform: translateX(-50%);
-    transition: background-color 0.3s var(--kh-ease), color 0.3s var(--kh-ease);
-}
-
-.emp_card:hover .emp_num {
-    background: var(--kh-umber);
-    color: #e9b766;
-}
-
-.emp_body {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    width: 100%;
-    padding: 36px 8px 0;
-    text-align: center;
-}
-
-.emp_body h3 {
-    margin: 0;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(250, 244, 230, 0.92);
     color: var(--kh-text);
-    font-family: var(--kh-font-display);
-    font-size: 1.55rem;
-    font-weight: 600;
-    line-height: 1.15;
-}
-
-.emp_role {
-    margin: 0 0 8px;
-    color: var(--kh-gold-soft);
     font-family: var(--kh-font-body);
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    line-height: 1.5;
-    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(36, 26, 17, 0.25);
 }
 
-.emp_birth {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: auto;
-    padding: 6px 14px;
-    border: 1px solid var(--kh-line-gold);
-    border-radius: 999px;
-    color: var(--kh-muted);
+.emp_date svg {
+    color: var(--kh-gold-soft);
+}
+
+.emp_idx {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    z-index: 2;
+    color: #fff;
+    font-family: var(--kh-font-display);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.emp_info {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 0 22px 22px;
+    transition: transform 0.4s var(--kh-ease);
+}
+
+.emp_card:hover .emp_info {
+    transform: translateY(-4px);
+}
+
+.emp_info h3 {
+    margin: 0;
+    color: #fff;
+    font-family: var(--kh-font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.12;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+.emp_rule {
+    display: block;
+    width: 36px;
+    height: 2px;
+    background: #e9b766;
+    transition: width 0.45s var(--kh-ease);
+}
+
+.emp_card:hover .emp_rule {
+    width: 84px;
+}
+
+.emp_role {
+    margin: 0;
+    color: #f1d8a6;
     font-family: var(--kh-font-body);
-    font-size: 13px;
-}
-
-.emp_birth svg {
-    color: var(--kh-gold);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.55;
+    text-transform: uppercase;
 }
 
 .emp_empty,
@@ -180,36 +189,62 @@
     }
 
     .emp_head {
-        margin-bottom: 48px;
+        margin-bottom: 40px;
     }
 
     .emp_grid {
-        gap: 52px 18px;
+        gap: 16px;
     }
 
     .emp_card {
-        flex-basis: calc(50% - 9px);
-        width: calc(50% - 9px);
+        flex-basis: calc(50% - 8px);
+        width: calc(50% - 8px);
+        border-radius: 18px;
     }
 
-    .emp_body h3 {
-        font-size: 1.25rem;
+    .emp_info {
+        padding: 0 14px 16px;
+    }
+
+    .emp_info h3 {
+        font-size: 1.15rem;
     }
 
     .emp_role {
-        font-size: 11px;
-        letter-spacing: 0.1em;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+    }
+
+    .emp_date {
+        top: 10px;
+        left: 10px;
+        padding: 4px 9px;
+        font-size: 10.5px;
+    }
+
+    .emp_idx {
+        top: 8px;
+        right: 12px;
+        font-size: 22px;
     }
 
     .emp_initials {
-        font-size: 3.4rem;
+        font-size: 4.5rem;
     }
 }
 
 @media (max-width: 420px) {
     .emp_card {
-        flex-basis: min(300px, 100%);
-        width: min(300px, 100%);
+        flex-basis: min(320px, 100%);
+        width: min(320px, 100%);
+    }
+
+    .emp_info h3 {
+        font-size: 1.4rem;
+    }
+
+    .emp_role {
+        font-size: 11px;
     }
 }
 

@@ -82,26 +82,27 @@ const Employees = () => {
                                     className="emp_card"
                                     style={{ '--i': Math.min(index, 8) }}
                                 >
-                                    <div className="emp_photo">
-                                        <div className="emp_frame">
-                                            {image ? (
-                                                <img src={image} alt={fullName} className="emp_img" loading="lazy" />
-                                            ) : (
-                                                <div className="emp_initials">{initials}</div>
-                                            )}
-                                        </div>
-                                        <span className="emp_num">{String(index + 1).padStart(2, '0')}</span>
+                                    <div className="emp_media">
+                                        {image ? (
+                                            <img src={image} alt={fullName} className="emp_img" loading="lazy" />
+                                        ) : (
+                                            <div className="emp_initials">{initials}</div>
+                                        )}
                                     </div>
 
-                                    <div className="emp_body">
+                                    {birthDate && (
+                                        <span className="emp_date">
+                                            <FiCalendar />
+                                            {birthDate}
+                                        </span>
+                                    )}
+
+                                    <span className="emp_idx">{String(index + 1).padStart(2, '0')}</span>
+
+                                    <div className="emp_info">
                                         <h3>{fullName}</h3>
+                                        <span className="emp_rule" />
                                         <p className="emp_role">{position}</p>
-                                        {birthDate && (
-                                            <span className="emp_birth">
-                                                <FiCalendar />
-                                                {birthDate}
-                                            </span>
-                                        )}
                                     </div>
                                 </article>
                             )
