@@ -1,183 +1,220 @@
-.hodimlar {
-    padding: 30px 20px 60px;
+.emp {
+    position: relative;
+    padding: 40px 0 96px;
     box-sizing: border-box;
 }
 
-.hodimlar_titile {
-    text-align: center;
-    margin-bottom: 34px;
+.emp::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 420px;
+    background-image: var(--kh-pattern);
+    background-size: 80px 80px;
+    opacity: 0.1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+    mask-image: linear-gradient(180deg, #000, transparent);
 }
 
-.hodimlar_titile h1 {
-    margin: 0;
-    font-size: 36px;
-    font-family: "Montserrat", sans-serif;
-    color: #ffffff;
-    font-weight: 500;
+.emp .container {
+    position: relative;
 }
 
-.hodimlarr {
-    /* max-width: 850px; */
-    margin: 0 auto;
-    display: grid;
+.emp_head {
+    margin-bottom: 64px;
+}
+
+.emp_grid {
     display: flex;
-    justify-content: space-between;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 260px));
-    gap: 16px;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 56px 30px;
 }
 
-.hodim_card {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
-    padding: 14px 10px 10px;
-    height: 300px;
-    width: 310px;
-    box-sizing: border-box;
+.emp_card {
+    flex: 0 0 250px;
+    width: 250px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    color: #fff;
-
-}
-.hodim_img_wrap {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: #f2f2f2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 10px auto 14px;
-    overflow: hidden;
+    animation: kh-rise 0.7s var(--kh-ease) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+    transition: transform 0.4s var(--kh-ease);
 }
 
-.hodim_img {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    object-position: center;
+.emp_card:hover {
+    transform: translateY(-8px);
 }
 
-.hodim_initials {
+.emp_photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 20px 20px;
+    background: var(--kh-surface-2);
+    box-shadow: var(--kh-shadow);
+}
+
+.emp_frame {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    background: #e5e7eb;
-    color: #111827;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.2rem;
-    font-weight: 700;
+    overflow: hidden;
+    border-radius: inherit;
 }
 
-.hodim_content {
+.emp_img,
+.emp_initials {
     width: 100%;
-    flex: 1;
+    height: 100%;
+}
+
+.emp_img {
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.7s var(--kh-ease);
+}
+
+.emp_card:hover .emp_img {
+    transform: scale(1.05);
+}
+
+.emp_initials {
     display: flex;
-    flex-direction: column;
-    text-align: center;
-}
-
-.hodim_content h3 {
-    margin: 0 0 8px;
-    font-size: 1.15rem;
-    line-height: 1.15;
-    font-weight: 500;
-    color: #ffffff;
-}
-
-.hodim_position {
-    margin: 0;
-    min-height: 48px;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 0.95rem;
-    line-height: 1.25;
-    font-weight: 400;
-}
-
-.hodim_footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
-    padding-top: 6px;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.hodim_date {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.9rem;
-}
-
-.hodim_calendar_icon {
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    font-size: 1.1rem;
-    opacity: 0.9;
+    background: linear-gradient(160deg, var(--kh-surface), var(--kh-surface-2));
+    color: var(--kh-gold-deep);
+    font-family: var(--kh-font-display);
+    font-size: 5rem;
+    font-weight: 600;
 }
 
-.hodim_check {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
+.emp_num {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 3px solid var(--kh-bg);
     border-radius: 50%;
-    color: #0d0d0d;
-    font-size: 1.15rem;
+    background: var(--kh-gold);
+    color: #2b2016;
+    font-family: var(--kh-font-display);
+    font-size: 16px;
     font-weight: 700;
-    color: white;
+    letter-spacing: 0.04em;
+    transform: translateX(-50%);
+    transition: background-color 0.3s var(--kh-ease), color 0.3s var(--kh-ease);
 }
 
-.hodim_empty {
+.emp_card:hover .emp_num {
+    background: var(--kh-umber);
+    color: #e9b766;
+}
+
+.emp_body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 36px 8px 0;
     text-align: center;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 1rem;
-    padding: 30px 0;
 }
 
-@media (max-width: 768px) {
-    .hodimlarr {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 260px));
-        gap: 16px;
-    }
-
-    .hodim_card {
-        height: 280px;
-    }
-}
-
-@media (max-width: 560px) {
-    .hodimlarr {
-        grid-template-columns: minmax(0, 320px);
-    }
-}
-.hodimlar_titile h1 {
+.emp_body h3 {
+    margin: 0;
+    color: var(--kh-text);
     font-family: var(--kh-font-display);
-    font-size: clamp(36px, 4.6vw, 56px);
+    font-size: 1.55rem;
     font-weight: 600;
+    line-height: 1.15;
 }
 
-.hodim_card {
-    border: 1px solid var(--kh-line);
-    border-radius: var(--kh-radius);
-    background: var(--kh-surface);
-}
-.hodim_content h3 {
-    font-family: var(--kh-font-display);
-    font-size: 1.4rem;
+.emp_role {
+    margin: 0 0 8px;
+    color: var(--kh-gold-soft);
+    font-family: var(--kh-font-body);
+    font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
 }
 
-.hodim_position {
+.emp_birth {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 6px 14px;
+    border: 1px solid var(--kh-line-gold);
+    border-radius: 999px;
     color: var(--kh-muted);
+    font-family: var(--kh-font-body);
+    font-size: 13px;
+}
+
+.emp_birth svg {
+    color: var(--kh-gold);
+}
+
+.emp_empty,
+.emp_error {
+    padding: 40px 0;
+    color: var(--kh-muted);
+    font-family: var(--kh-font-body);
+    font-size: 1rem;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .emp {
+        padding-bottom: 64px;
+    }
+
+    .emp_head {
+        margin-bottom: 48px;
+    }
+
+    .emp_grid {
+        gap: 52px 18px;
+    }
+
+    .emp_card {
+        flex-basis: calc(50% - 9px);
+        width: calc(50% - 9px);
+    }
+
+    .emp_body h3 {
+        font-size: 1.25rem;
+    }
+
+    .emp_role {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+    }
+
+    .emp_initials {
+        font-size: 3.4rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .emp_card {
+        flex-basis: min(300px, 100%);
+        width: min(300px, 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .emp_card {
+        animation: none;
+    }
 }

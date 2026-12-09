@@ -50,55 +50,63 @@ const Employees = () => {
     }, [])
 
     if (loading) return <Loader />
-    if (error) return <p>{error}</p>
+    if (error) return <p className="emp_error">{error}</p>
 
     return (
-        <section className="hodimlar">
-            <div className="hodimlar_titile">
-                <h1>{t('header.employees')}</h1>
-            </div>
+        <section className="emp">
+            <div className="container">
+                <div className="kh-head emp_head">
+                    <h1 className="kh-title">{t('header.employees')}</h1>
+                    <div className="kh-ornament"><i /></div>
+                </div>
 
-            <div className="hodimlarr">
                 {data.length === 0 ? (
-                    <p className="hodim_empty">Hozircha xodimlar mavjud emas.</p>
+                    <p className="emp_empty">Hozircha xodimlar mavjud emas.</p>
                 ) : (
-                    data.map((employee, index) => {
-                        const fullName = getSafeText(employee.fullName) || "Noma'lum xodim"
-                        const position = getSafeText(employee.position) || 'Xodim'
-                        const birthDate = formatDate(employee.birthDate || employee.birthday)
-                        const image = employee.images?.[0]?.url || employee.images?.[0]?.src || employee.images?.[0]?.image || ''
-                        const initials = fullName
-                            .split(' ')
-                            .filter(Boolean)
-                            .slice(0, 1)
-                            .map((part) => part[0]?.toUpperCase() || '')
-                            .join('') || 'X'
+                    <div className="emp_grid">
+                        {data.map((employee, index) => {
+                            const fullName = getSafeText(employee.fullName) || "Noma'lum xodim"
+                            const position = getSafeText(employee.position) || 'Xodim'
+                            const birthDate = formatDate(employee.birthDate || employee.birthday)
+                            const image = employee.images?.[0]?.url || employee.images?.[0]?.src || employee.images?.[0]?.image || ''
+                            const initials = fullName
+                                .split(' ')
+                                .filter(Boolean)
+                                .slice(0, 1)
+                                .map((part) => part[0]?.toUpperCase() || '')
+                                .join('') || 'X'
 
-                        return (
-                            <article key={employee.id || `${fullName}-${index}`} className="hodim_card">
-                                <div className="hodim_img_wrap">
-                                    {image ? (
-                                        <img src={image} alt={fullName} className="hodim_img" />
-                                    ) : (
-                                        <div className="hodim_initials">{initials}</div>
-                                    )}
-                                </div>
-
-                                <div className="hodim_content">
-                                    <h3>{fullName}</h3>
-                                    <p className="hodim_position">{position}</p>
-
-                                    <div className="hodim_footer">
-                                        <div className="hodim_date">
-                                            <FiCalendar />
-                                            <span>{birthDate}</span>
+                            return (
+                                <article
+                                    key={employee.id || `${fullName}-${index}`}
+                                    className="emp_card"
+                                    style={{ '--i': Math.min(index, 8) }}
+                                >
+                                    <div className="emp_photo">
+                                        <div className="emp_frame">
+                                            {image ? (
+                                                <img src={image} alt={fullName} className="emp_img" loading="lazy" />
+                                            ) : (
+                                                <div className="emp_initials">{initials}</div>
+                                            )}
                                         </div>
-                                        <span className="hodim_check">✓</span>
+                                        <span className="emp_num">{String(index + 1).padStart(2, '0')}</span>
                                     </div>
-                                </div>
-                            </article>
-                        )
-                    })
+
+                                    <div className="emp_body">
+                                        <h3>{fullName}</h3>
+                                        <p className="emp_role">{position}</p>
+                                        {birthDate && (
+                                            <span className="emp_birth">
+                                                <FiCalendar />
+                                                {birthDate}
+                                            </span>
+                                        )}
+                                    </div>
+                                </article>
+                            )
+                        })}
+                    </div>
                 )}
             </div>
         </section>
