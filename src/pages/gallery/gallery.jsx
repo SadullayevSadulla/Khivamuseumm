@@ -25,6 +25,8 @@ const Gallery = () => {
     const gallery = lightGallery(galleryRef.current, {
       selector: '.gallery-item',
       download: false,
+      getCaptionFromTitleOrAlt: false,
+      preload: 0,
     })
 
     return () => gallery.destroy()

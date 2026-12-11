@@ -115,7 +115,7 @@ export default function HeaderModal({ isModal, closeModal }) {
             </div>
             <Link
               to={loggedIn ? "/profile" : "/login"}
-              className="fix flex items-center gap-1 font-bold text-sm leading-[110%] w-full px-1.25 py-1.25 rounded-full bg-link-hover hover:bg-link-hover/80 transition-colors duration-300 text-white"
+              className="fix flex items-center gap-1 font-bold text-sm leading-[110%] px-1.25 py-1.25 rounded-full bg-link-hover hover:bg-link-hover/80 transition-colors duration-300 text-white"
             >
               <span>
                 <ProfileIcon size={28} round />
@@ -127,7 +127,11 @@ export default function HeaderModal({ isModal, closeModal }) {
               to="https://t.me/khivamuseum"
               className="text-base text-white dark:text-white flex items-center gap-2"
             >
-              <Icons.telegramIcon className="w-7 h-7" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 32 32">
+                <path d="M0 0h32v32H0z" fill="none" />
+                <path fill="currentColor" d="m29.919 6.163l-4.225 19.925c-.319 1.406-1.15 1.756-2.331 1.094l-6.438-4.744l-3.106 2.988c-.344.344-.631.631-1.294.631l.463-6.556L24.919 8.72c.519-.462-.113-.719-.806-.256l-14.75 9.288l-6.35-1.988c-1.381-.431-1.406-1.381.288-2.044l24.837-9.569c1.15-.431 2.156.256 1.781 2.013z" />
+              </svg>
+
               Telegram
             </Link>
             <Link

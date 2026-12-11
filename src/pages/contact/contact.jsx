@@ -130,12 +130,13 @@ export const Contact = () => {
 
             <div className="contact-map-wrapper">
               <iframe
-                title="Yandex Map"
-                src="https://yandex.uz/map-widget/v1/?ll=60.3595%2C41.3783&z=17"
+                title="Khiva Museum location map"
+                src="https://yandex.uz/map-widget/v1/?text=41%20Boltaev%20Street%2C%20Khiva%2C%20Xorazm&z=17&l=map"
                 width="100%"
                 height="100%"
                 frameBorder="0"
                 allowFullScreen={true}
+                loading="lazy"
               ></iframe>
             </div>
           </div>
