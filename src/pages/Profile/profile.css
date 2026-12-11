@@ -56,7 +56,8 @@
 }
 
 .pf-hero__text h1 {
-  margin: 12px 0 10px;  font-family: var(--kh-font-display);
+  margin: 12px 0 10px;
+  font-family: var(--kh-font-display);
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 600;
   line-height: 1.1;
@@ -75,7 +76,7 @@
   gap: 16px;
 }
 
-.pf-hero__stats > div {
+.pf-hero__stats>div {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -133,8 +134,8 @@
   margin-bottom: 20px;
 }
 
-.pf-avatar > img,
-.pf-avatar > span {
+.pf-avatar>img,
+.pf-avatar>span {
   display: grid;
   place-items: center;
   width: 100%;
@@ -617,28 +618,24 @@
   align-items: flex-start;
   gap: 10px;
   margin: 0;
-  padding: 12px 14px;
-  border: 1px solid;
-  border-radius: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   font-size: 13.5px;
   line-height: 1.5;
 }
 
 .pf-notice svg {
-  flex: none;
-  margin-top: 2px;
-  font-size: 16px;
-}
-
-.pf-notice--error {
-  border-color: rgba(224, 88, 88, 0.5);
-  background: rgba(224, 88, 88, 0.1);
-  color: #f0a3a3;
+  display: none;
 }
 
 .pf-notice--success {
-  border-color: rgba(94, 200, 131, 0.5);
-  color: #8fdcab;
+  color: #2f7d4f;
+}
+
+.pf-notice--error {
+  color: #a8322a;
 }
 
 @media (max-width: 1180px) {
@@ -686,7 +683,7 @@
     width: 100%;
   }
 
-  .pf-hero__stats > div {
+  .pf-hero__stats>div {
     flex: 1;
     min-width: 0;
     padding: 14px 16px;

@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import "./galereya.css"
+import 'lightgallery/css/lightgallery.css'
+import lightGallery from 'lightgallery'
 import { Icons } from "../../../icons/icons";
 import api from '../../../api';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +14,7 @@ const Galereya = () => {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
     const galleryRef = useRef(null)
+    const lightGalleryRef = useRef(null)
 
     useEffect(() => {
         const fetchData = async () => {
@@ -27,22 +30,56 @@ const Galereya = () => {
         fetchData()
     }, [t])
 
+    const galleryItems = data
+        .filter((item) => item && (item.url || item.img || item.image || item.src))
+        .map((item) => {
+            const imageUrl = item.url || item.img || item.image || item.src
+            return {
+                src: imageUrl,
+                thumb: imageUrl,
+            }
+        })
+
+    useEffect(() => {
+        if (!galleryRef.current || galleryItems.length === 0) return
+
+        lightGalleryRef.current = lightGallery(galleryRef.current, {
+            dynamic: true,
+            dynamicEl: galleryItems,
+            download: false,
+            counter: true,
+        })
+
+        return () => {
+            lightGalleryRef.current?.destroy()
+            lightGalleryRef.current = null
+        }
+    }, [data])
+
     if (loading) return <Loader fullHeight={false} />
     if (error) return <p>{error}</p>
+
+    const openImage = (event, imageUrl) => {
+        event.preventDefault()
+        const index = galleryItems.findIndex((item) => item.src === imageUrl)
+        if (index !== -1) lightGalleryRef.current?.openGallery(index)
+    }
 
     const renderImage = (item) => {
         if (!item) return null
 
         const imageUrl = item.url || item.img || item.image || item.src
+        if (!imageUrl) return null
 
         return (
             <a
-                key={item.id}
+                key={item.id || imageUrl}
                 href={imageUrl}
                 className="gallery-item gallery-image"
                 data-lg-size="1400-900"
+                onClick={(event) => openImage(event, imageUrl)}
             >
-                <img src={imageUrl} alt={`gallery-${item.id}`} loading="lazy" />
+                <img src={imageUrl} alt={`gallery-${item.id || 'item'}`} loading="lazy" />
                 <span className="gallery-zoom" aria-hidden="true" />
             </a>
         )

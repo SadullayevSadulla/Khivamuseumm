@@ -109,7 +109,7 @@ const Footer = () => {
           <p className="footer_copyright">© 2026. {t('footer.copyright')}</p>
           <div className="footer_credit">
             <span>{t('footer.developedBy')}</span>
-            <a href="https://www.limon.uz/" aria-label="Limon digital agency">
+            <a href="https://www.limon.uz/" target="_blank" rel="noopener noreferrer" aria-label="Limon digital agency">
               <img src="/limon.webp" alt="Limon" />
             </a>
           </div>

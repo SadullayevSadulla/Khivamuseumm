@@ -33,10 +33,18 @@ export const changePassword = ({ oldPassword, newPassword }) =>
   api.patch('/profile/password', { oldPassword, newPassword }, authConfig())
 
 export const requestEmailChange = ({ newEmail }) =>
-  api.post('/profile/email/request', { newEmail }, authConfig())
+  api.post(
+    '/profile/email/request',
+    { newEmail, email: newEmail, new_email: newEmail },
+    authConfig()
+  )
 
 export const confirmEmailChange = ({ newEmail, code }) =>
-  api.post('/profile/email/confirm', { newEmail, code }, authConfig())
+  api.post(
+    '/profile/email/confirm',
+    { newEmail, email: newEmail, new_email: newEmail, code },
+    authConfig()
+  )
 
 const ORDER_KEYS = ['orders', 'tickets', 'items', 'results', 'data']
 

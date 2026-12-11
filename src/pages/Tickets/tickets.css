@@ -488,11 +488,12 @@
 
 .tk-error {
   margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid rgba(224, 88, 88, 0.5);
-  border-radius: 10px;
-  background: rgba(224, 88, 88, 0.1);
-  color: #f0a3a3;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #a8322a;
   font-size: 13.5px;
   line-height: 1.5;
 }

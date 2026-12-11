@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 .container {
   max-width: 1450px;
   margin:0 auto;
@@ -24,14 +23,6 @@ html,
 body {
   max-width: 100%;
   overflow-x: clip;
-}
-.register input:-webkit-autofill,
-.register input:-webkit-autofill:hover,
-.register input:-webkit-autofill:focus,
-.register input:autofill {
-  -webkit-box-shadow: 0 0 0 1000px #faf4e6 inset;
-  -webkit-text-fill-color: #3a2e22;
-  caret-color: #3a2e22;
 }
 
 @theme {
